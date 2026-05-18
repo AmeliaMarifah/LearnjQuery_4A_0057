@@ -1,5 +1,5 @@
 
-const inputTugas = $("inputTugas");
+const inputTugas = $("#inputTugas");
 const btntambah = $("#btnTambah");
 const daftarTugas = $("#daftarTugas");
 const inputTanggal = $("#inputTanggal");
