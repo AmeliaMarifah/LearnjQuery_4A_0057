@@ -1,14 +1,14 @@
 
-const inputTugas = document.getElementById("inputTugas");
-const btntambah = document.getElementById("btnTambah");
-const daftarTugas = document.getElementById("daftarTugas");
-const inputTanggal = document.getElementById("inputTanggal");
+const inputTugas = $("inputTugas");
+const btntambah = $("#btnTambah");
+const daftarTugas = $("#daftarTugas");
+const inputTanggal = $("#inputTanggal");
 
 let daftarTugasArray = [];
 let indexTugasYangDiedit = null;
 
-btntambah.addEventListener("click", function() {
-    let teksTugas = inputTugas.value;
+$("#btnTambah").click(function() {
+    let teksTugas = $("#inputTugas").val();
 
     if(teksTugas === "") {
         alert("Data harus dimasukkan!");
@@ -17,7 +17,7 @@ btntambah.addEventListener("click", function() {
 
     daftarTugasArray.push({
         nama: teksTugas,
-        tanggal: inputTanggal.value,
+        tanggal: $("#inputTanggal").val(),
         status: "pending"
     });
 
@@ -30,47 +30,45 @@ btntambah.addEventListener("click", function() {
     //     }
     // });
 
-    inputTugas.value = "";
-    inputTanggal.value = "";
+    $("#inputTugas").val("");
+    $("#inputTanggal").val("");
     tampilkanTugas();
 });
 
 function tampilkanTugas() {
-    daftarTugas.innerHTML = "";
+    $("#daftarTugas").empty();
 
-    daftarTugasArray.forEach(function(tugas, index) {
-        let itemTugas = document.createElement("li");
-        let spanbaru = document.createElement("span");
-
+    $.each(daftarTugasArray, function(index, tugas) {
         let tanggalTampil = tugas.tanggal ? tugas.tanggal : "Tanpa tanggal";
-        spanbaru.innerHTML = `<b>${tugas.nama}</b> — ${tanggalTampil} 
-                      <span class="badge badge-${tugas.status}">[${tugas.status}]</span>`;
+        let itemTugas = $("<li>");
+        let spanbaru = $("<span>").html(
+            `<b>${tugas.nama}</b> — ${tanggalTampil} 
+            <span class="badge badge-${tugas.status}">[${tugas.status}]</span>`
+        );
 
-        let tombolStatus = document.createElement("button");
-        tombolStatus.innerText = "Status";
-        tombolStatus.onclick = function() { gantiStatus(index); };
+        let tombolStatus = $("<button>")
+            .text("Status")
+            .click(function() { gantiStatus(index); });
 
-        let tombolEdit = document.createElement("button");
-        tombolEdit.innerText = "Edit";
-        tombolEdit.onclick = function() { editTugas(index); };
+        let tombolEdit = $("<button>")
+            .text("Edit")
+            .click(function() { editTugas(index); });
 
-        let tombolHapus = document.createElement("button");
-        tombolHapus.innerText = "Hapus";
-        tombolHapus.className = "hapus";
-        tombolHapus.onclick = function() { hapusTugas(index); };
+        let tombolHapus = $("<button>")
+            .text("Hapus")
+            .click(function() { hapusTugas(index); });
 
-        itemTugas.appendChild(spanbaru);
-        itemTugas.appendChild(tombolStatus);
-        itemTugas.appendChild(tombolEdit);
-        itemTugas.appendChild(tombolHapus);
-        daftarTugas.appendChild(itemTugas);
+        itemTugas.append(spanbaru);
+        itemTugas.append(tombolStatus);
+        itemTugas.append(tombolEdit);
+        itemTugas.append(tombolHapus);
 
         if (index % 2 === 0) {
-            itemTugas.style.color = "red";
+            itemTugas.css("color", "red");
         } else {
-            itemTugas.style.color = "green";
+            itemTugas.css("color", "green");
         }
-
+        $("#daftarTugas").append(itemTugas);
     });
 }
 
